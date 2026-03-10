@@ -1,0 +1,150 @@
+.how-section {
+  background-color: var(--surface-color);
+  padding: 6rem 0;
+  position: relative;
+}
+
+.how-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  margin-top: 1rem;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 4rem;
+}
+
+/* Horizontal connecting line */
+.steps-container::before {
+  content: '';
+  position: absolute;
+  top: 3rem; /* Aligns with icons */
+  left: 5rem;
+  right: 5rem;
+  height: 2px;
+  background: var(--glass-border);
+  z-index: -1;
+}
+
+.steps-timeline {
+  position: absolute;
+  top: 3rem;
+  left: 5rem;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  z-index: -1;
+  box-shadow: var(--shadow-glow);
+  animation: fillTimeline 2s ease-out forwards;
+}
+
+@keyframes fillTimeline {
+  to { width: calc(100% - 10rem); }
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.step-icon-wrapper {
+  position: relative;
+  width: 6rem;
+  height: 6rem;
+  background: var(--bg-color);
+  border: 2px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: var(--transition-normal);
+}
+
+.step-card:hover .step-icon-wrapper {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  transform: scale(1.05);
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  z-index: 2;
+}
+
+.step-number {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 3;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.step-description {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.how-cta {
+  margin-top: 2rem;
+}
+
+@media (max-width: 992px) {
+  .steps-container {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 3rem;
+  }
+  
+  .steps-container::before, .steps-timeline {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+}
